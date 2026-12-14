@@ -1,0 +1,12 @@
+{
+  "name": "agent-ledger-monorepo",
+  "private": true,
+  "packageManager": "pnpm@11.3.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "db:generate": "pnpm --filter @agent-ledger/web db:generate",
+    "db:migrate": "pnpm --filter @agent-ledger/web db:migrate"
+  }
+}
