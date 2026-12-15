@@ -17,6 +17,11 @@ pnpm db:generate                     # 改了 apps/web/src/db/ 的表定义后�
 pnpm --filter @agent-ledger/web dev  # 起网站，http://localhost:3000
 ```
 
+登录：
+
+- 测试登录（邮箱密码，给验收造账号用）：`ENABLE_TEST_LOGIN=1` 写进 `apps/web/.env.local` 后重启 dev，登录页下方出现注册 / 登录表单。生产环境无论开关都关闭。
+- GitHub / Google 登录：在对应平台建 OAuth 应用，回调地址填 `http://localhost:3000/api/auth/callback/github` 和 `http://localhost:3000/api/auth/callback/google`，client id / secret 写进 `apps/web/.env.local`（变量名见 `.env.example`）。没填的 provider，点按钮会提示「未配置」。
+
 重置数据库：`docker compose down -v && docker compose up -d --wait && pnpm db:migrate`。
 
 连 TablePlus（或 psql）：
