@@ -9,19 +9,22 @@
     "node": ">=22"
   },
   "files": [
-    "dist"
+    "dist/cli.js"
   ],
   "scripts": {
     "typecheck": "pnpm --filter @agent-ledger/schema build && tsc --noEmit",
-    "build": "pnpm --filter @agent-ledger/schema build && tsc -p tsconfig.build.json",
+    "build": "pnpm --filter @agent-ledger/schema build && tsc --noEmit -p tsconfig.build.json && esbuild src/cli.ts --bundle --platform=node --format=esm --target=node22 --external:zod --outfile=dist/cli.js",
+    "prepack": "pnpm build",
     "test": "pnpm build && vitest run"
   },
   "devDependencies": {
+    "@agent-ledger/schema": "workspace:*",
     "@types/node": "^26.6.12",
+    "esbuild": "0.28.2",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@agent-ledger/schema": "workspace:*"
+    "zod": "^4.6.7"
   }
 }
