@@ -4,15 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "pnpm --filter @agent-ledger/schema build && next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
+    "typecheck": "pnpm --filter @agent-ledger/schema build && next typegen && tsc --noEmit",
+    "test": "pnpm --filter @agent-ledger/schema build && vitest run",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate"
   },
   "dependencies": {
+    "@agent-ledger/schema": "workspace:*",
     "better-auth": "^1.7.30",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",

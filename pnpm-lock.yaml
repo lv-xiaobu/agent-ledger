@@ -10,6 +10,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@agent-ledger/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
       better-auth:
         specifier: ^1.7.30
         version: 1.7.30(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(kysely@0.29.9)(postgres@4.3.0))(next@16.5.1(@babel/core@7.29.19)(@types/node@20.19.43)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@5.1.2(@types/node@20.19.43)(vite@8.4.2(@types/node@20.19.43)(esbuild@0.28.2)(tsx@4.23.16)))

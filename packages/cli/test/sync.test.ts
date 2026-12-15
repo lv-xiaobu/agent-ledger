@@ -83,9 +83,9 @@ describe("sync --dry-run", () => {
     expect(r.stderr).not.toMatch(/\bat .*\(|node:internal/);
   });
 
-  it("不带 --dry-run：退出码 1，提示上传功能后续提供", () => {
+  it("不带 --dry-run 也没给密钥：退出码 1，提示缺少密钥", () => {
     const r = run(["sync", "--dir", projects], tmp("al-cfg-"));
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain("上传功能在后续版本提供");
+    expect(r.stderr).toContain("缺少密钥");
   });
 });

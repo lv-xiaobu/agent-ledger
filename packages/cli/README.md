@@ -1,6 +1,6 @@
 # agent-ledger 命令行
 
-读本机 Claude Code 记录（`~/.claude/projects`），算成统计数字。里程碑 1 只支持 `--dry-run`，不上传。
+读本机 Claude Code 记录（`~/.claude/projects`），算成统计数字。`sync --dry-run` 只输出 JSON；不带 `--dry-run` 则上传到服务端。
 
 ## 构建和测试
 
@@ -26,8 +26,19 @@ AGENT_LEDGER_CONFIG_DIR=/tmp/al-cfg node packages/cli/dist/cli.js sync --dry-run
 
 - `--dir` 默认 `~/.claude/projects`。
 - 配置目录由 `AGENT_LEDGER_CONFIG_DIR` 指定，默认 `~/.config/agent-ledger`；第一次运行生成 `config.json`（随机盐）。
-- 不带 `--dry-run` 退出码 1，提示上传功能在后续版本提供。
 - 出错（如目录不存在）输出一行错误，退出码非 0。
+
+## 上传
+
+```
+agent-ledger sync --key <密钥> [--endpoint <地址>] [--dir <目录>] [--max-runs-per-request <n>]
+```
+
+- 密钥在网站 `/settings/keys` 生成。`--key` 或环境变量 `AGENT_LEDGER_KEY`，参数优先。密钥不写进配置文件，任何输出都不打印。
+- 服务地址：`--endpoint` 或 `AGENT_LEDGER_ENDPOINT`，默认 `http://localhost:3000`。
+- 分批：每批不超过 `--max-runs-per-request` 条运行（默认 200）且序列化后不超过 1MB；每批只带引用到的 projects。逐批顺序发送。
+- 429 按 `Retry-After` 等待后重试该批，最多 3 次；401、400、413、500、网络错误立即停止，退出码 1，并说明前几批已上传。
+- 成功输出：`已上传 N 条运行，共 M 批`。
 
 ## 和 agent-usage.py 对数
 
