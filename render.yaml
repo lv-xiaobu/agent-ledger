@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: agent-ledger
+    runtime: node
+    plan: free
+    region: singapore
+    autoDeployTrigger: "off"
+    buildCommand: corepack pnpm install --frozen-lockfile --prod=false && corepack pnpm --filter @agent-ledger/web build
+    startCommand: corepack pnpm --filter @agent-ledger/web start --hostname 0.0.0.0 --port "$PORT"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24.x"
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: DATABASE_URL
+        sync: false
+      - key: BETTER_AUTH_SECRET
+        generateValue: true

@@ -4,6 +4,8 @@ Claude Code 用量账本：本地命令行工具把用量统计（只含数字�
 
 开发中，见 `test/README.md` 的验收进度。
 
+Render 与 Neon 的部署、OAuth 配置和回滚步骤见 [部署手册](docs/deployment.md)。
+
 ## 本地开发
 
 需要 Node 22+、pnpm 11、Docker（本机用 OrbStack）。
