@@ -1,18 +1,16 @@
-import Link from "next/link";
 import { requireSession } from "@/lib/session";
-import SignOutButton from "./sign-out-button";
+import { loadStats, parseStatsParams } from "@/lib/stats";
+import Dashboard from "./dashboard";
+import "./dashboard.css";
 
 export const instant = false;
 
 export default async function DashboardPage() {
   const session = await requireSession();
-  return (
-    <main className="page">
-      <h1>看板</h1>
-      <p>当前用户：<span data-testid="user-email">{session.user.email}</span></p>
-      <p><Link href="/settings/keys">管理 API 密钥</Link></p>
-      <p>看板在里程碑 4 提供</p>
-      <SignOutButton />
-    </main>
-  );
+  const params = parseStatsParams()!;
+  const data = await loadStats(session.user.id, params).catch(error => {
+    console.error("[dashboard] 初始查询失败", error);
+    return null;
+  });
+  return <Dashboard initial={data} email={session.user.email} />;
 }

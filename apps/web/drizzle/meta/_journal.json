@@ -8,6 +8,20 @@
       "when": 1797291544363,
       "tag": "0000_supreme_tattoo",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797336000000,
+      "tag": "0001_model_prices",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797336000001,
+      "tag": "0002_update_model_prices",
+      "breakpoints": true
     }
   ]
 }
